@@ -1,0 +1,85 @@
+"""
+Password Generator Script
+Author: Your Name
+Description:
+    This script generates a secure random password based on user input.
+    It allows the user to specify the desired password length and includes
+    letters, numbers, and special characters.
+
+Usage:
+    Run the script and follow the prompts.
+"""
+
+# Import necessary built-in modules
+import random
+import string
+
+
+def generate_password(password_length):
+    """
+    Generate a random password.
+
+    Parameters:
+        password_length (int): The desired length of the password
+
+    Returns:
+        str: A randomly generated password
+    """
+
+    # Define character sets
+    letters = string.ascii_letters  # a-z + A-Z
+    digits = string.digits          # 0-9
+    symbols = string.punctuation    # Special characters (!, @, #, etc.)
+
+    # Combine all character types into one pool
+    all_characters = letters + digits + symbols
+
+    # Generate password using random choices
+    password = ''.join(random.choice(all_characters) for _ in range(password_length))
+
+    return password
+
+
+def get_user_input():
+    """
+    Prompt the user for password length and validate input.
+
+    Returns:
+        int: Valid password length
+    """
+
+    while True:
+        try:
+            user_input = int(input("Enter desired password length (e.g., 12): "))
+
+            # Ensure the length is reasonable
+            if user_input < 4:
+                print("Password should be at least 4 characters long.")
+            else:
+                return user_input
+
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+
+def main():
+    """
+    Main function to run the password generator program.
+    """
+
+    print("🔐 Welcome to the Password Generator!")
+
+    # Get valid password length from user
+    password_length = get_user_input()
+
+    # Generate password
+    secure_password = generate_password(password_length)
+
+    # Display the result
+    print("\n✅ Your generated password is:")
+    print(secure_password)
+
+
+# Run the program only if this file is executed directly
+if __name__ == "__main__":
+    main()
